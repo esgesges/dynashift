@@ -13,6 +13,7 @@ import Heatmap          from './components/Heatmap'
 import ActuatorControl  from './components/ActuatorControl'
 import LiveData         from './components/LiveData'
 import CtrlPanel        from './components/CtrlPanel'
+import DebugOverlay     from './components/DebugOverlay'
 import './App.css'
 
 const SECTIONS = ['overview', 'spoilerlive', 'graphs']
@@ -78,6 +79,7 @@ export default function App() {
         {selectedSection === 'spoilerlive' && spoilerLiveContent}
         {selectedSection === 'graphs' && graphsContent}
       </main>
+      <DebugOverlay />
     </div>
   );
 }

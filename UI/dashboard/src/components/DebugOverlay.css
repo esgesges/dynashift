@@ -1,0 +1,63 @@
+
+.debug-toggle {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  z-index: 9999;
+  background: rgba(30, 30, 42, 0.8);
+  border: 1px solid #444;
+  color: #888;
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.debug-overlay {
+  position: fixed;
+  top: 50px;
+  right: 10px;
+  width: 350px;
+  max-height: calc(100vh - 100px);
+  background: rgba(10, 10, 15, 0.95);
+  border: 1px solid #333;
+  border-radius: 8px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  font-family: monospace;
+}
+.debug-header {
+  padding: 8px 12px;
+  border-bottom: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: #666;
+}
+.debug-header button {
+  background: none;
+  border: none;
+  color: #f44;
+  cursor: pointer;
+  font-size: 10px;
+}
+.debug-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  font-size: 11px;
+}
+.debug-line { margin-bottom: 4px; white-space: pre-wrap; word-break: break-all; }
+.debug-time { color: #555; margin-right: 6px; }
+.debug-type { font-weight: bold; margin-right: 6px; }
+.debug-msg { color: #ccc; }
+
+.debug-line.sys .debug-type { color: #4af; }
+.debug-line.enc .debug-type { color: #f90; }
+.debug-line.btn .debug-type { color: #0f0; }
+.debug-line.sw  .debug-type { color: #f0f; }
+.debug-line.warn .debug-type { color: #f44; }
+.debug-empty { color: #444; text-align: center; padding: 20px; }

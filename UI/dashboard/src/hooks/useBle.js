@@ -22,6 +22,7 @@ function stamp() {
 }
 function log(msg, type = 'sys') {
   console.log(`${stamp()}  ${ICONS[type] ?? ICONS.sys}  ${msg}`)
+  addLog(msg, type)
 }
 
 /* ──────────────────────────────────────────────────────────────
@@ -48,6 +49,7 @@ const setPower      = v   => useStore.setState({ power: v })
 const setSwitchPos  = p   => useStore.setState({ switchPos: p })
 const setPanelConn  = v   => useStore.setState(s => ({ connections: { ...s.connections, panel: v } }))
 const addEncDelta   = d   => useStore.getState().addEncoderDelta(d)
+const addLog        = (m,t) => useStore.getState().addLog(m,t)
 
 /* ── parsing notifiche, speculare a handle_notification() Python ── */
 function handleNotification(event) {

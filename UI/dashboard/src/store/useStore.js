@@ -27,6 +27,7 @@ export const useStore = create((set) => ({
   actuatorLimits: { fl: 1, fr: 1, rl: 1, rr: 1 },
   manualOverride: false,
   manualPos: { ...DEFAULT_ACT },
+  logs: [],
 
   set: (partial) => set(partial),
   setMqttConnected: (v) => set({ mqttConnected: v }),
@@ -40,4 +41,7 @@ export const useStore = create((set) => ({
   setManualOverride:  (v)      => set({ manualOverride: v }),
   setManualPos:       (pos)    => set({ manualPos: pos }),
   addEncoderDelta:    (delta)  => set(s => ({ encoderValue: s.encoderValue + delta })),
+  addLog:             (msg, type = 'sys') => set(s => ({
+    logs: [{ id: Date.now() + Math.random(), msg, type, t: new Date().toLocaleTimeString() }, ...s.logs].slice(0, 50)
+  })),
 }))
