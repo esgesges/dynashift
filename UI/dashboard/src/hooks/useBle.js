@@ -47,6 +47,7 @@ function setStatus(s) {
 const setPower      = v   => useStore.setState({ power: v })
 const setSwitchPos  = p   => useStore.setState({ switchPos: p })
 const setPanelConn  = v   => useStore.setState(s => ({ connections: { ...s.connections, panel: v } }))
+const addEncDelta   = d   => useStore.getState().addEncoderDelta(d)
 
 /* ── parsing notifiche, speculare a handle_notification() Python ── */
 function handleNotification(event) {
@@ -60,6 +61,8 @@ function handleNotification(event) {
       log(msg, 'btn')
 
     } else if (msg.startsWith('ENC:')) {
+      const delta = parseFloat(msg.slice(4))
+      if (!isNaN(delta)) addEncDelta(delta)
       log(msg, 'enc')
 
     } else if (msg.startsWith('SW:')) {

@@ -18,6 +18,7 @@ export const useStore = create((set) => ({
   mode: 'default',
   power: false,
   switchPos: null,   // "UP" | "CENTER" | "DOWN" | null (pulsantiera)
+  encoderValue: 0,   // cumulative encoder degrees (pulsantiera rotary)
 
   speedSeries: [],
   pressureSeries: [],
@@ -38,4 +39,5 @@ export const useStore = create((set) => ({
   setActuatorLimits:  (limits) => set({ actuatorLimits: limits }),
   setManualOverride:  (v)      => set({ manualOverride: v }),
   setManualPos:       (pos)    => set({ manualPos: pos }),
+  addEncoderDelta:    (delta)  => set(s => ({ encoderValue: s.encoderValue + delta })),
 }))

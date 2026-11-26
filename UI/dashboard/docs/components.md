@@ -170,11 +170,14 @@ calibrato + valori X/Y/Z.
 **File**: `src/components/CtrlPanel.jsx`
 
 Colonna verticale a destra: indicatore power grande in alto, divisore, 4 bottoni
-modalità impilati.
+modalità impilati. Il bottone power è collegato alla pulsantiera via BLE
+(`useBle`): invia `WAKE_UP` o `SHUT_DOWN` ed è disabilitato se la connessione
+BLE non è attiva. Se la pulsantiera non è accoppiata, appare un bottone
+"Connetti pulsantiera" che avvia il pairing Bluetooth.
 
 | Legge dallo store | Scrive nello store |
 |---|---|
-| `power`, `mode` | `setMode` |
+| `power`, `mode`, `switchPos`, `connections.panel` | `setMode` (via store), `power`/`switchPos`/`connections.panel` (via BLE hook) |
 
 **Personalizzare**:
 - Aggiungere una modalità: aggiungi un oggetto a `MODES` (id + label + color)

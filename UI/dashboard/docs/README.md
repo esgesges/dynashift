@@ -1,8 +1,9 @@
 # Dynashift Dashboard — Documentazione
 
 Interfaccia di controllo per alettone dinamico a 4 attuatori. Riceve dati via MQTT
-da centralina, giroscopio e pulsantiera, e li mostra in tempo reale su un display
-touch (target: Raspberry Pi 3B).
+da centralina e giroscopio; la pulsantiera comunica via BLE (Web Bluetooth, Nordic
+UART Service). Mostra tutto in tempo reale su un display touch (target: Raspberry
+Pi 3B).
 
 ## Indice
 
@@ -33,6 +34,7 @@ MQTT reale vedi [mqtt.md](mqtt.md#abilitare-il-broker-reale).
 | MQTT | **mqtt.js** | client standard, supporta WebSocket |
 | Grafici linea | **Recharts** | dichiarativo, integrato con React |
 | Heatmap | **D3** | controllo fine su rendering custom |
+| BLE | **Web Bluetooth API** | Nordic UART Service per pulsantiera (ESP32) |
 | 3D / SVG | **SVG inline** | zero dipendenze, leggerissimo per Pi 3B |
 
 Three.js è stato rimosso in favore di un SVG top-down per ridurre il bundle del 62%
@@ -48,8 +50,9 @@ dashboard/
 │   ├── index.css            ← reset base
 │   ├── main.jsx             ← entry point React
 │   ├── hooks/
-│   │   ├── useMqtt.js          ← connessione broker reale
-│   │   └── useMqttSimulator.js ← generatore dati per sviluppo
+│   │   ├── useBle.js            ← connessione BLE pulsantiera (Nordic UART)
+│   │   ├── useMqtt.js           ← connessione broker reale
+│   │   └── useMqttSimulator.js  ← generatore dati per sviluppo
 │   ├── store/
 │   │   └── useStore.js      ← stato globale Zustand
 │   └── components/

@@ -6,21 +6,29 @@
 ┌─────────────┐         ┌──────────────┐         ┌──────────┐         ┌──────────┐
 │  Centralina │  MQTT   │   Broker     │   WS    │  useMqtt │  set()  │  Zustand │
 │   Gyro      │ ──────► │ (Mosquitto)  │ ──────► │   hook   │ ──────► │   store  │
-│   Pulsantiera│         │  porta 9001  │         │          │         │          │
+│             │         │  porta 9001  │         │          │         │          │
 └─────────────┘         └──────────────┘         └──────────┘         └────┬─────┘
-                                                                            │
-                                                                            │ useStore(selector)
-                                                                            ▼
-                                                                    ┌──────────────┐
-                                                                    │  Componenti  │
-                                                                    │  React       │
-                                                                    └──────────────┘
+                                                                          │
+┌─────────────┐         ┌──────────┐                                      │
+│ Pulsantiera │   BLE   │  useBle  │  set()                               │
+│   (ESP32)   │ ──────► │   hook   │ ─────────────────────────────────────►│
+└─────────────┘         └──────────┘                                      │
+                                                                          │ useStore(selector)
+                                                                          ▼
+                                                                  ┌──────────────┐
+                                                                  │  Componenti  │
+                                                                  │  React       │
+                                                                  └──────────────┘
 ```
 
 **Una sola fonte di verità: lo store.** Tutti i componenti leggono lo stato con
 `useStore(selector)` e Zustand si occupa di re-renderizzare solo quelli interessati
-dal selettore. Nessun componente comunica direttamente con MQTT — solo l'hook
-(`useMqtt` o `useMqttSimulator`) scrive nello store.
+dal selettore. Nessun componente comunica direttamente con MQTT o BLE — solo gli
+hook (`useMqtt`/`useMqttSimulator` e `useBle`) scrivono nello store.
+
+La pulsantiera (ESP32) comunica via **BLE** (Web Bluetooth, Nordic UART Service)
+e gestisce: power on/off (`WAKE_UP`/`SHUT_DOWN`), posizione switch fisico
+(`UP`/`CENTER`/`DOWN`), eventi bottone e encoder. Vedi `src/hooks/useBle.js`.
 
 Per dettagli sui topic MQTT → vedi [mqtt.md](mqtt.md).
 

@@ -13,8 +13,12 @@ nella mappa `TOPIC_MAP`.
 | `test/steering`     | `{ angle: number }` (gradi, ±)            | `{"angle":-12.3}` |
 | `test/gyro`         | `{ x, y, z: number, calibrated: bool }`   | `{"x":0.01,"y":-0.02,"z":0.0,"calibrated":true}` |
 | `test/mode`         | `{ mode: string }`                         | `{"mode":"turbo"}` |
-| `test/power`        | `{ on: bool }`                            | `{"on":true}` |
+| ~~`test/power`~~    | ~~`{ on: bool }`~~                          | *rimosso — arriva via BLE* |
 | `test/connections`  | `{ ecu, gyro, panel: bool }`              | `{"ecu":true,"gyro":true,"panel":false}` |
+
+> **Nota**: `test/power` non è più un topic MQTT. Lo stato di accensione è gestito
+> dalla pulsantiera via BLE (`useBle.js`). Il campo `connections.panel` viene
+> aggiornato dall'hook BLE in base allo stato della connessione Bluetooth.
 
 > **Convenzione**: nomi attuatori sono **fl** (front-left), **fr** (front-right),
 > **rl** (rear-left), **rr** (rear-right). Sono usati ovunque.
@@ -38,9 +42,10 @@ export default function App() {
 }
 ```
 
-Il simulatore imposta automaticamente `power: true`, `mode: 'default'`,
-`gyro.calibrated: true` e tutte le connessioni a `true`, così l'UI è "viva"
-appena apri il browser.
+Il simulatore imposta automaticamente `mode: 'default'`,
+`gyro.calibrated: true` e le connessioni ECU/gyro a `true` (panel resta `false`
+perché gestito da BLE), così l'UI è "viva" appena apri il browser. Lo stato
+`power` non viene simulato: arriva dalla pulsantiera via BLE.
 
 ## Abilitare il broker reale
 
