@@ -5,6 +5,9 @@ import App from './App.jsx'
 
 import { logToFile } from './utils/logger'
 
+// Initial boot log
+logToFile('Dynashift dashboard client initialized', 'sys')
+
 // Capture any uncaught global errors
 if (typeof window !== 'undefined') {
   window.addEventListener('error', (e) => {

@@ -27,7 +27,9 @@ export function logToFile(msg, type = 'sys') {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ timestamp, type, msg }),
       keepalive: true
-    }).catch(() => {})
+    }).catch(err => {
+      console.warn('Failed to send log to /api/log', err)
+    })
   } catch (e) {
     // ignore
   }
