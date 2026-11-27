@@ -20,6 +20,18 @@ export function logToFile(msg, type = 'sys') {
     // ignore
   }
 
+  // Send to backend server to append to physical log file on disk
+  try {
+    fetch('/api/log', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ timestamp, type, msg }),
+      keepalive: true
+    }).catch(() => {})
+  } catch (e) {
+    // ignore
+  }
+
   // Expose download helper on window so user can download log file anytime
   if (typeof window !== 'undefined') {
     window.downloadLogs = () => {

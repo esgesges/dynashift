@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import mqtt from 'mqtt'
 import { useStore } from '../store/useStore'
+import { logToFile } from '../utils/logger'
 
 const BROKER_URL = 'ws://localhost:9001'
 const MAGIC = 0x54454C41 // "TELA" (packet size 60 bytes)
@@ -86,9 +87,19 @@ export function useMqtt() {
   useEffect(() => {
     const client = mqtt.connect(BROKER_URL, { reconnectPeriod: 2000, connectTimeout: 5000 })
     clientRef.current = client
-    client.on('connect', () => { setConnected(true); client.subscribe(Object.keys(TOPIC_MAP)) })
-    client.on('offline', () => setConnected(false))
-    client.on('error',   () => setConnected(false))
+    client.on('connect', () => { 
+      setConnected(true)
+      logToFile('MQTT Connected to ' + BROKER_URL, 'sys')
+      client.subscribe(Object.keys(TOPIC_MAP)) 
+    })
+    client.on('offline', () => {
+      setConnected(false)
+      logToFile('MQTT Offline', 'warn')
+    })
+    client.on('error',   (err) => {
+      setConnected(false)
+      logToFile('MQTT Error: ' + (err?.message || err), 'warn')
+    })
     client.on('message', (topic, payload) => {
       try {
         if (topic === 'test/gyro') {
