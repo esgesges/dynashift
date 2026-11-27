@@ -163,9 +163,11 @@ export async function bleAutoConnect() {
   }
   try {
     const devices = await navigator.bluetooth.getDevices()
-    const known = devices.find(d => d.name === DEVICE_NAME)
+    // Auto-connect to any authorized device or accept first available
+    let known = devices.find(d => d.name === DEVICE_NAME || d.name === 'ESP32_Pulsantiera' || d.name === 'Pulsantiera')
+    if (!known && devices.length > 0) known = devices[0]
     if (!known) return false
-    log(`Device già autorizzato trovato: ${known.name}`)
+    log(`Device già autorizzato trovato: ${known.name || 'Unknown'}`)
     attachDevice(known)
     state.wantConnected = true
 
@@ -189,7 +191,7 @@ export async function blePair() {
     setStatus('scanning')
     log(`Scanning for '${DEVICE_NAME}'...`)
     const device = await navigator.bluetooth.requestDevice({
-      filters: [{ name: DEVICE_NAME }],
+      acceptAllDevices: true,
       optionalServices: [SERVICE_UUID],
     })
     attachDevice(device)

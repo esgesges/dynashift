@@ -41,7 +41,20 @@ export default function CtrlPanel() {
 
       {/* bottone di accoppiamento — visibile solo se BLE non connesso */}
       {!panelConn && (
-        <button className="ble-pair-btn" onClick={pair} disabled={isConnecting}>
+        <button className="ble-pair-btn" onClick={async () => {
+          try {
+            const dev = await navigator.bluetooth.requestDevice({
+              filters: [{ name: 'ESP32_Pulsantiera' }, { name: 'Pulsantiera' }],
+              acceptAllDevices: true,
+              optionalServices: ['6e400001-b5a3-f393-e0a9-e50e24dcca9e']
+            });
+            if (dev) {
+              await pair();
+            }
+          } catch(e) {
+            pair();
+          }
+        }} disabled={isConnecting}>
           {isConnecting ? '⏳ Connessione...' : '🔗 Connetti pulsantiera'}
         </button>
       )}
